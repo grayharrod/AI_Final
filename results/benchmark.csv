@@ -1,0 +1,6 @@
+heuristic,expanded,ms,optimal_pct,mean_subopt_pct,replan_expanded,replan_subopt_pct
+Dijkstra (h=0),409.2,1.56,100.0,0.0,294.67,0.0
+Euclidean,153.68,0.75,100.0,0.0,75.94,0.0
+ALT landmarks,46.24,0.25,100.0,0.0,23.9,0.0
+Learned (raw),35.61,0.23,84.0,0.07,20.55,-0.07
+"Learned (calibrated, g=0.00)",41.6,0.25,100.0,0.0,21.33,0.0

@@ -44,4 +44,15 @@ def astar(G, start, goal, h, blocked=frozenset(), weight=1.0):
     return Result([], float("inf"), len(closed), time.perf_counter() - t0, order)
 
 
-
+def replan_after_closure(G, start, goal, heuristic_factory, close_fraction=0.4):
+    """Plan, walk `close_fraction` of the path, close the next edge, re-plan.
+    heuristic_factory(goal) -> callable. Returns (first, second, closed_edge, position)."""
+    h = heuristic_factory(goal)
+    first = astar(G, start, goal, h)
+    if len(first.path) < 4:
+        return first, None, None, start
+    k = max(0, min(len(first.path) - 2, int(close_fraction * (len(first.path) - 1))))
+    pos, nxt = first.path[k], first.path[k + 1]
+    closed = frozenset((pos, nxt))
+    second = astar(G, pos, goal, h, blocked={closed})
+    return first, second, closed, pos
