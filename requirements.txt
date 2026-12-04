@@ -1,0 +1,8 @@
+torch
+numpy
+networkx
+matplotlib
+pandas
+pytest
+# optional, for real OpenStreetMap data:
+# osmnx
